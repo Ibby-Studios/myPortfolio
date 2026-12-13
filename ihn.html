@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   HCI Capstone | Indy Hunger Network
+  </title>
+  <style>
+   :root {
+      --pink: #FFB6C1;
+      --bg: #000000;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-strong: rgba(255, 182, 193, 0.11);
+      --border: rgba(255, 182, 193, 0.22);
+      --border-strong: rgba(255, 182, 193, 0.42);
+      --text-soft: rgba(255, 255, 255, 0.74);
+      --text-faint: rgba(255, 255, 255, 0.5);
+      --danger: #ff7b9c;
+      --good: #d9ffd9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 182, 193, 0.18), transparent 34rem),
+        radial-gradient(circle at 85% 15%, rgba(255, 182, 193, 0.1), transparent 30rem),
+        #000;
+      color: white;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .case-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand strong {
+      color: var(--pink);
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--text-faint);
+      font-size: 0.42rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      color: var(--text-soft);
+      font-size: 0.94rem;
+    }
+
+    .nav a:hover {
+      color: var(--pink);
+    }
+
+    .hero {
+      padding: 92px 0 54px;
+      scroll-margin-top: 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 182, 193, 0.1);
+      color: var(--pink);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      max-width: 820px;
+    }
+
+    h1 span,
+    .accent {
+      color: var(--pink);
+    }
+
+    .subtitle {
+      margin-top: 24px;
+      max-width: 720px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: black;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      color: var(--pink);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(255, 182, 193, 0.14), rgba(255, 255, 255, 0.04));
+      border-radius: 34px;
+      padding: 18px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    .mock-screen {
+      min-height: 480px;
+      border-radius: 26px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.75)),
+        linear-gradient(135deg, rgba(255, 182, 193, 0.38), rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.9));
+      border: 1px solid rgba(255, 182, 193, 0.18);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .rating-card {
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.6);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .rating-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--pink);
+}
+
+    .score {
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--pink);
+      font-weight: 800;
+    }
+
+    .stars {
+      letter-spacing: 0.25em;
+      color: var(--pink);
+      font-size: 1.15rem;
+    }
+
+    .mini-feed {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 800px;
+      margin-bottom: 30px;
+    }
+
+    .section-label {
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin-top: 16px;
+      color: var(--text-soft);
+      max-width: 820px;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .content-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 30px;
+      padding: 28px;
+    }
+
+    .content-card p + p {
+      margin-top: 18px;
+    }
+
+    .content-card p {
+      color: var(--text-soft);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .feature-pill {
+      min-height: 128px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 18px;
+    }
+
+    .feature-pill strong {
+      display: block;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .feature-pill span {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .ethics-table {
+      display: grid;
+      gap: 14px;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.85fr 0.7fr 1.65fr;
+      gap: 14px;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 24px;
+      padding: 14px;
+    }
+
+    .table-row.header {
+      background: rgba(255, 182, 193, 0.12);
+      color: var(--pink);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+    }
+
+    .cell {
+      padding: 12px;
+      color: var(--text-soft);
+    }
+
+    .cell strong {
+      color: white;
+    }
+
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 92px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .violates {
+      background: rgba(255, 123, 156, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(255, 123, 156, 0.35);
+    }
+
+    .upholds {
+      background: rgba(217, 255, 217, 0.1);
+      color: var(--good);
+      border: 1px solid rgba(217, 255, 217, 0.25);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .quote-card {
+      border-left: 4px solid var(--pink);
+      background: var(--card-strong);
+      border-radius: 24px;
+      padding: 24px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+
+    .insight-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .insight-item {
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+    }
+
+    .recommendations {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .recommendation {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .recommendation h3 {
+      color: var(--pink);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .recommendation p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+
+
+    .media-card {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+    }
+
+    .media-card img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: saturate(0.9) contrast(1.05);
+}
+
+    .media-caption {
+      padding: 14px 18px;
+      color: var(--text-faint);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.48);
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .image-grid .media-card {
+      margin-top: 0;
+    }
+
+    .image-grid img {
+      height: 280px;
+    }
+
+    .references {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .references p + p {
+      margin-top: 12px;
+    }
+
+    .footer {
+      padding: 34px 0 54px;
+      border-top: 1px solid var(--border);
+      color: var(--text-faint);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .recommendations {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .table-row {
+        grid-template-columns: 1fr;
+      }
+
+      .table-row.header {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(1080px, calc(100% - 24px));
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 62px 0 34px;
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      .feature-grid,
+      .recommendations,
+      .image-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .media-card img,
+      .image-grid img {
+        height: 250px;
+      }
+
+      .content-card,
+      .hero-visual {
+        border-radius: 24px;
+        padding: 18px;
+      }
+
+      .mock-screen {
+        min-height: 390px;
+        border-radius: 20px;
+      }
+
+      .score {
+        font-size: 2.8rem;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  
+/* Case study specific adjustments */
+.section {scroll-margin-top: 90px;} .content-card ul {padding-left: 22px; color: var(--text-soft); margin: 12px 0;} .content-card h3 {color: var(--pink); margin-bottom: 10px;} .section .two-col {margin-top: 24px;} .section .recommendations {margin-bottom: 20px;} .media-card img {height:auto !important; filter:none;} .hero-visual .mock-screen {min-height: 420px;} .stat-line {display:flex;align-items:center;gap:18px;} .stat-line .score {min-width:100px;} .stat-line span {color:var(--text-soft);} .hero-visual .rating-card + .rating-card {margin-top: 12px;} .note {color:var(--text-faint);font-size:.9rem;margin-top:16px;} .footer a {color:var(--pink);} .quote-card {margin:24px 0;} .feature-grid {grid-template-columns:repeat(4,minmax(0,1fr));} @media(max-width:980px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));}} @media(max-width:680px){.feature-grid{grid-template-columns:1fr;} .hero-visual .mock-screen{min-height:0;} .stat-line .score{min-width:75px;}}
+  </style>
+ </head>
+ <body>
+  <header class="case-header">
+   <div class="container header-inner">
+    <a class="brand" href="#top">
+     <strong>
+        DESIGNING FOR RELIABLE VOLUNTEER COORDINATION
+     </strong>
+     <span>
+        Understanding volunteer experiences across the Indy Hunger Network
+     </span>
+    </a>
+    <nav aria-label="Case study navigation" class="nav">
+     <a href="#overview">
+      Overview
+     </a>
+     <a href="#research">
+      Research
+     </a>
+     <a href="#findings">
+      Findings
+     </a>
+     <a href="#models">
+      User Models
+     </a>
+     <a href="#direction">
+      Design Direction
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main id="top">
+   <section class="hero">
+    <div class="container hero-grid">
+     <div>
+      <div class="eyebrow">
+       Portfolio Article • HCI Capstone • Fall 2026
+      </div>
+      <h1>
+       Designing for reliable
+       <span>
+        volunteer coordination.
+       </span>
+      </h1>
+      <p class="subtitle">
+       Understanding volunteer experiences across the Indy Hunger Network. A human-centered research project exploring how food pantries recruit, schedule, guide and retain volunteers.
+      </p>
+      <div class="hero-actions">
+       <a class="btn btn-primary" href="#findings">
+        View Research Findings
+       </a>
+       <a class="btn btn-secondary" href="#models">
+        See User Models
+       </a>
+       <a class="btn btn-secondary" href="index.html#school">
+        Back to Portfolio
+       </a>
+      </div>
+     </div>
+     <aside aria-label="Project research scope" class="hero-visual">
+      <div class="mock-screen">
+       <div class="rating-card">
+        <p class="section-label">
+         Research &amp; analysis
+        </p>
+        <h2>
+         Indy Hunger Network
+        </h2>
+        <p style="color:var(--text-soft);margin-top:12px">
+         IU Indianapolis HCI Capstone
+         <br/>
+         In collaboration with Toyota Mobility Foundation
+        </p>
+       </div>
+       <div class="mini-feed">
+        <div class="rating-card stat-line">
+         <strong class="score">
+          210+
+         </strong>
+         <span>
+          Pantries in IHN’s network
+         </span>
+        </div>
+        <div class="rating-card stat-line">
+         <strong class="score">
+          4
+         </strong>
+         <span>
+          Field research sites
+         </span>
+        </div>
+        <div class="rating-card stat-line">
+         <strong class="score">
+          7
+         </strong>
+         <span>
+          Pantry survey responses
+         </span>
+        </div>
+       </div>
+       <p class="note">
+        Research phase • Prototype development planned for Spring 2027
+       </p>
+      </div>
+     </aside>
+    </div>
+   </section>
+   <section class="section" id="overview">
+    <div class="container">
+     <div class="section-head">
+      <p class="section-label">
+       01 / Overview
+      </p>
+      <h2>
+       The challenge
+      </h2>
+      <p class="lead">
+       Food pantries depend on volunteers to receive, prepare and distribute food. Yet no-shows, late arrivals, fragmented communication and unclear task instructions can interrupt service and increase the workload of coordinators.
+      </p>
+     </div>
+     <div class="quote-card">
+      <p>
+       How might we improve shift reliability and reduce coordination burden while making volunteering accessible and easier to navigate?
+      </p>
+     </div>
+     <p style="margin-top:18px;color:var(--text-soft);">
+      Our team initially explored a shared volunteer platform. Instead of assuming that a new platform was the answer, we investigated existing routines, operational differences and the needs of the people doing the work.
+     </p>
+     <div class="recommendations">
+      <article class="content-card">
+       <h3>
+        Volunteers
+       </h3>
+       <p>
+        Find suitable shifts, understand tasks and receive guidance without unnecessary barriers.
+       </p>
+      </article>
+      <article class="content-card">
+       <h3>
+        Coordinators
+       </h3>
+       <p>
+        Maintain coverage, communicate changes, assign tasks and track service hours.
+       </p>
+      </article>
+      <article class="content-card">
+       <h3>
+        IHN staff
+       </h3>
+       <p>
+        Understand unmet needs across independent pantries and support local operations.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="section" id="research">
+    <div class="container">
+     <div class="section-head">
+      <p class="section-label">
+       02 / Discovery
+      </p>
+      <h2>
+       Research beyond the screen
+      </h2>
+      <p class="lead">
+       Our team combined discovery interviews, literature review, competitive analysis, participant observation, semi-structured interviews, contextual inquiry, a closed card sort and a pantry survey.
+      </p>
+     </div>
+     <div class="feature-grid">
+      <article class="feature-pill">
+       <strong>
+        Gleaners Food Bank
+       </strong>
+       <span>
+        Worked a warehouse shift to understand onboarding, task assignment, physical demands and in-shift support. Eight volunteer interviews and three staff conversations complemented the observations.
+       </span>
+      </article>
+      <article class="feature-pill">
+       <strong>
+        St. Vincent de Paul
+       </strong>
+       <span>
+        Examined active workflows, tablet check-in, staff guidance and the role of walk-ins in covering absences.
+       </span>
+      </article>
+      <article class="feature-pill">
+       <strong>
+        Old Bethel
+       </strong>
+       <span>
+        Explored established routines, fragmented sign-up processes and manual hour tracking. A coordinator sorted 14 challenge cards to identify priorities.
+       </span>
+      </article>
+      <article class="feature-pill">
+       <strong>
+        Iglesia Ebenezer
+       </strong>
+       <span>
+        Examined a smaller pantry's WhatsApp coordination, paper records and difficulty staffing the beginning of shifts.
+       </span>
+      </article>
+     </div>
+     <h3 style="margin-top:30px;margin-top:18px;color:var(--text-soft);">
+      Competitive analysis
+     </h3>
+     <p style="margin-top:18px;color:var(--text-soft);">
+      We reviewed Golden, VolunteerHub, Civic Champs and Galaxy Digital Get Connected against usability heuristics and operational fit. Existing tools offer useful functions, but account friction, complexity and costs can limit adoption. These observations reflect our team's Fall 2026 evaluation, not a current product audit.
+     </p>
+     <h3 style="margin-top:18px;color:var(--text-soft);">
+      From evidence to insights
+     </h3>
+     <p style="margin-top:18px;color:var(--text-soft);">
+      Approximately 230 coded notes informed the coordinator journey model. Site-level affinity maps and a cross-site roll-up helped identify recurring themes while preserving differences between pantry contexts.
+     </p>
+    </div>
+   </section>
+   <section class="section" id="findings">
+    <div class="container">
+     <div class="section-head">
+      <p class="section-label">
+       03 / Synthesis
+      </p>
+      <h2>
+       What we learned
+      </h2>
+     </div>
+     <div class="two-col">
+      <article class="content-card">
+       <p class="section-label">
+        Insight 01
+       </p>
+       <h3>
+        Coordination depends on a few people.
+       </h3>
+       <p>
+        Scheduling, communication and last-minute coverage often rely on a small group of experienced staff or volunteers.
+       </p>
+      </article>
+      <article class="content-card">
+       <p class="section-label">
+        Insight 02
+       </p>
+       <h3>
+        Newcomers need continued guidance.
+       </h3>
+       <p>
+        Knowing what to do after finishing a task can be difficult, particularly when staff are busy.
+       </p>
+      </article>
+      <article class="content-card">
+       <p class="section-label">
+        Insight 03
+       </p>
+       <h3>
+        Task matching is often informal.
+       </h3>
+       <p>
+        Lifting and reaching difficulties demonstrate why physical requirements and appropriate support matter.
+       </p>
+      </article>
+      <article class="content-card">
+       <p class="section-label">
+        Insight 04
+       </p>
+       <h3>
+        One workflow does not fit every pantry.
+       </h3>
+       <p>
+        Communication and attendance tools range from online sign-ups to phone calls, WhatsApp and paper records.
+       </p>
+      </article>
+     </div>
+     <div class="quote-card">
+      <p>
+       Reliability is not just about how many volunteers sign up. It is also about having the right people available when work begins.
+      </p>
+     </div>
+     <p style="margin-top:18px;color:var(--text-soft);">
+      At Iglesia, the coordinator reported just 2–3 volunteers at the start, rising to 30–35 by the end, despite needing at least 15. These are reported figures, not independently measured attendance data. The seven-pantry survey also identified no-shows and late cancellations as greater challenges than recruitment.
+     </p>
+    </div>
+   </section>
+   <section class="section" id="models">
+    <div class="container">
+     <div class="section-head">
+      <p class="section-label">
+       04 / User &amp; activity models
+      </p>
+      <h2>
+       Understanding the current experience
+      </h2>
+      <p class="lead">
+       These models describe current goals, activities and pain points rather than a proposed system.
+      </p>
+     </div>
+     <figure class="media-card">
+      <a href="ihn-assets/coordinator-journey.png" rel="noopener" target="_blank">
+       <img alt="Current-state coordinator journey map comparing larger pantries and Iglesia Ebenezer" loading="lazy" src="./imgs/Coordinator Journey Map Table.png"/>
+      </a>
+      <figcaption class="media-caption">
+       <strong>
+        Coordinator journey map.
+       </strong>
+       Larger pantries can sometimes absorb staffing gaps; at smaller sites, shortages can limit service frequency. Select the image to enlarge.
+      </figcaption>
+     </figure>
+     <figure class="media-card">
+      <a href="ihn-assets/volunteer-journey.png" rel="noopener" target="_blank">
+       <img alt="Seven-stage volunteer journey map with qualitative emotional paths" loading="lazy" src="./imgs/Volunteer Journey Map Infographic.png"/>
+      </a>
+      <figcaption class="media-caption">
+       <strong>
+        Volunteer journey map.
+       </strong>
+       From discovery to the decision to return, orientation and unclear next steps can create friction. Emotional paths are qualitative. Select the image to enlarge.
+      </figcaption>
+     </figure>
+     <h3 style="margin-top:18px;color:var(--text-soft);">
+      Research-based personas
+     </h3>
+     <div class="two-col">
+      <article class="content-card">
+       <p class="section-label">
+        Corporate volunteer · Composite
+       </p>
+       <h3>
+        Marcus Reed
+       </h3>
+       <p>
+        A working-age volunteer balancing a full-time job and limited availability.
+       </p>
+       <ul>
+        <li>
+         Find a shift that fits his schedule.
+        </li>
+        <li>
+         Understand responsibilities on arrival.
+        </li>
+        <li>
+         Complete tasks suited to his abilities.
+        </li>
+       </ul>
+       <p>
+        <strong>
+         Design need:
+        </strong>
+        Clear expectations and accessible in-shift guidance.
+       </p>
+      </article>
+      <article class="content-card">
+       <p class="section-label">
+        Pantry coordinator · Composite
+       </p>
+       <h3>
+        Denise Carter
+       </h3>
+       <p>
+        A coordinator managing scheduling, communication, task assignment and attendance with limited support.
+       </p>
+       <ul>
+        <li>
+         Maintain reliable shift coverage.
+        </li>
+        <li>
+         Communicate changes quickly.
+        </li>
+        <li>
+         Record hours and protect existing routines.
+        </li>
+       </ul>
+       <p>
+        <strong>
+         Design need:
+        </strong>
+        Less administrative work without disrupting effective processes.
+       </p>
+      </article>
+     </div>
+     <p class="note" style="margin-top:12px">
+      Both personas are illustrative research composites, not actual participants. Unmeasured personality percentages from the original visuals are omitted.
+     </p>
+    </div>
+   </section>
+   <section class="section" id="direction">
+    <div class="container">
+     <div class="section-head">
+      <p class="section-label">
+       05 / Emerging requirements
+      </p>
+      <h2>
+       Turning research into design direction
+      </h2>
+      <p class="lead">
+       Rather than immediately replacing existing tools, we recommend prioritizing coordinator workload, reliable shift coverage and volunteer clarity.
+      </p>
+     </div>
+     <div class="recommendations">
+      <article class="recommendation">
+       <h3>
+        Low-friction access
+       </h3>
+       <p>
+        Account-free registration, basic-phone support and gradual adoption for regular volunteers.
+       </p>
+      </article>
+      <article class="recommendation">
+       <h3>
+        Reliable coordination
+       </h3>
+       <p>
+        Consolidated sign-ups and open roles, group messaging, absence reporting and attendance records.
+       </p>
+      </article>
+      <article class="recommendation">
+       <h3>
+        In-shift support
+       </h3>
+       <p>
+        Clear next steps, contact guidance and voluntary disclosure of physical limits for safer task matching.
+       </p>
+      </article>
+      <article class="recommendation">
+       <h3>
+        Inclusive by design
+       </h3>
+       <p>
+        Target WCAG 2.2 AA, plain language, keyboard and screen-reader support, responsive layouts and minimal data collection.
+       </p>
+      </article>
+     </div>
+     <p class="note" style="margin-top:16px">
+      These are emerging requirements. Product scope, implementation, hosting and partner approval remain open.
+     </p>
+    </div>
+   </section>
+   <section class="section" id="next">
+    <div class="container">
+     <div class="section-head">
+      <p class="section-label">
+       06 / Status &amp; next steps
+      </p>
+      <h2>
+       From research to validation
+      </h2>
+     </div>
+     <div class="recommendations">
+      <article class="recommendation">
+       <h3>
+        Fall 2026 — Research and analysis
+       </h3>
+       <p>
+        Field research, competitive review, evidence synthesis, current-state models and emerging requirements.
+       </p>
+      </article>
+      <article class="recommendation">
+       <h3>
+        January–March 2027 — Planned
+       </h3>
+       <p>
+        Validate priorities with IHN, fill research gaps, generate concepts and iterate a prototype.
+       </p>
+      </article>
+      <article class="recommendation">
+       <h3>
+        March–April 2027 — Planned
+       </h3>
+       <p>
+        Evaluate task completion, errors, ease, accessibility and coordinator workload; refine the design specification.
+       </p>
+      </article>
+     </div>
+     <div class="quote-card">
+      <p>
+       The key takeaway: understand and support existing volunteer routines before introducing new technology.
+      </p>
+     </div>
+     <p style="margin-top:18px;color:var(--text-soft);">
+      Research limitations include four field sites, a small pantry survey, coordinator-heavy evidence and limited direct input from first-time volunteers. Prototype development, usability testing and measured outcomes are not yet complete.
+     </p>
+     <h3 style="margin-top:18px;color:var(--text-soft);">
+      Project team
+     </h3>
+     <p style="margin-top:18px;color:var(--text-soft);">
+      Ibrahim AlAntary · Kavya Suma Tiyyagura · Pratima Chaudhary · Diva Shah
+      <br/>
+      Indiana University Indianapolis · Master of Science in Human-Computer Interaction
+     </p>
+     <a class="btn btn-secondary" href="index.html#school">
+      Return to portfolio
+     </a>
+    </div>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="container">
+    Indy Hunger Network HCI Case Study designed for Ibby Studios Portfolio.
+    <br/>
+    <a href="index.html#school">
+     Return to School Projects
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>
